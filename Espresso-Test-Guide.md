@@ -55,7 +55,7 @@ class MainActivityTest {
 }
 ```
 
-# Guidlines
+# Guidelines
 
 ## Convention
 
@@ -85,8 +85,11 @@ Now its safe to run test cases.
 **Note**: Espresso test requires a device to run so make sure you have an emulator setup or a device connected on which the tests will be run.
 
 If your test files are under following directory: `app/src/androidTest/java` then you can notice the `Play` icon next to your test file name or a particular test, example:
+
 <img width="325" alt="Screenshot 2022-06-30 at 5 05 24 PM" src="https://user-images.githubusercontent.com/9396084/176667875-7e0be8e6-7048-47a1-a37c-e5067b5ee0eb.png">
+
 <img width="613" alt="Screenshot 2022-06-30 at 5 05 29 PM" src="https://user-images.githubusercontent.com/9396084/176667880-457f332e-bd7f-41a2-b174-f72ee6c5e51d.png">
+
 
 If these icons/buttons are not available to run the test then you can perform following steps:
 
@@ -100,8 +103,8 @@ If these icons/buttons are not available to run the test then you can perform fo
 
 # Resources
 
-[Espresso Tests Basic](https://developer.android.com/training/testing/espresso/basics)
-[WebView Espresso Testing](https://developer.android.com/training/testing/espresso/web)
-[Espresso Intent Testing](https://developer.android.com/training/testing/espresso/intents)
-[Espresso Idling Resources](https://developer.android.com/training/testing/espresso/idling-resource)
-[waitForView function](https://www.repeato.app/espresso-wait-for-view/)
+- [Espresso Tests Basic](https://developer.android.com/training/testing/espresso/basics)
+- [WebView Espresso Testing](https://developer.android.com/training/testing/espresso/web)
+- [Espresso Intent Testing](https://developer.android.com/training/testing/espresso/intents)
+- [Espresso Idling Resources](https://developer.android.com/training/testing/espresso/idling-resource)
+- [waitForView function](https://www.repeato.app/espresso-wait-for-view/)

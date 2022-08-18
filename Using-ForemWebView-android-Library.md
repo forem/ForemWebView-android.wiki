@@ -95,10 +95,13 @@ Lets just see the code first and then understand it after that:
 - `needsForemMetaData`: determines whether [WebView] needs to load the metadata like name, logo, etc and send it back to the parent. This needs to be true when the user has tried to add forem instance by adding a domain name (without any other information) so that we can get other information like name, logo, etc.
 
 
-## Understanding other helpful functions
+## Other code resources
 
-- `onBackPressedFragment()`: Function which gets called whenever the back button is pressed in android app to either move to previous webpage or exit the app.
-- `navigateBack()`: Navigates back in webview history if possible.
-- `navigateForward()`: Navigates forward in webview history if possible.
-- `updateForemInstance(url: String)`: Accepts the new url of forem which needs to be loaded in webview.
-- `refresh()`: Refreshes the webview.
+There are various functions and variables defined in library that you can use to get different information about the WebView.
+
+- [onBackPressedFragment()](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L330): Function which gets called whenever the back button is pressed in android app to either move to previous webpage or exit the app.
+- [navigateBack()](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L341): Navigates back in webview history if possible.
+- [navigateForward()](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L348): Navigates forward in webview history if possible.
+- [updateForemInstance(url: String)](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L357): Accepts the new url of forem which needs to be loaded in webview.
+- [refresh()](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L370): Refreshes the webview.
+- [currentWebViewStatus](https://github.com/forem/ForemWebView-android/blob/5f61605a3c00adc1aa9b21b5fd4079f0b2704eed/foremwebview/src/main/java/com/forem/webview/WebViewFragment.kt#L78): This is a MutableLiveData which reflects the current status of webview i.e. `LOADING`, `SUCCESSFUL` and `FAILED`. We can use this to observe the state and control the loading indicator in activity.

@@ -32,6 +32,19 @@ Lets just see the code first and then understand it after that:
 ```
     private fun loadOrUpdateFragment(url: String) {
         if (getWebViewFragment() == null) {
+            // This result listener is used to get information about forem once the forem has been loaded.
+            // The main values that it fetches are logoUrl, foremUrl and foremName.
+            supportFragmentManager.setFragmentResultListener(
+                WebViewConstants.FOREM_META_DATA_RESULT_LISTENER_KEY,
+                /* lifecycleOwner= */ this
+            ) { _, bundle ->
+                // val logoUrl = bundle.getString(WebViewConstants.FOREM_META_DATA_LOGO_KEY)
+                // val foremUrl = bundle.getString(WebViewConstants.FOREM_META_DATA_URL_KEY)
+                val foremName = bundle.getString(WebViewConstants.FOREM_META_DATA_TITLE_KEY)
+                foremNameTextView.text = foremName
+            }
+            // This is basically use to navigate between different web pages by getting three information
+            // canGoBack, canGoForward or homeReached.
             supportFragmentManager.setFragmentResultListener(
                 "WEB_VIEW_FRAGMENT_RESULT_LISTENER_KEY",
                 /* lifecycleOwner= */ this
@@ -49,10 +62,12 @@ Lets just see the code first and then understand it after that:
                 }
             }
 
+            // If needsForemMetaData is false it means that it will not fetch meta data i.e. logoUrl, foremUrl and
+            //  foremName and therefore the first fragment result listener won't work.
             val webViewFragment = WebViewFragment.newInstance(
                 url,
                 "WEB_VIEW_FRAGMENT_RESULT_LISTENER_KEY",
-                needsForemMetaData = false
+                needsForemMetaData = true
             )
             this.supportFragmentManager.beginTransaction().add(
                 R.id.web_view_fragment,
